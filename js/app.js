@@ -9,7 +9,10 @@ const store = {
   set(k, v, s = localStorage) { try { s.setItem(k, JSON.stringify(v)); } catch { /* modo privado: sigue sin guardar */ } }
 };
 
-let cart = store.get('eltio-cart', []);
+// El carrito guardado se puede editar a mano: solo se aceptan productos de la carta y cantidades enteras.
+const validLine = l => l && typeof l.key === 'string' && Number.isInteger(l.qty) && l.qty > 0 && l.qty <= 99 &&
+  Array.isArray(l.choices) && MENU.some(c => c.items.some(i => i.id === l.itemId));
+let cart = [].concat(store.get('eltio-cart', [])).filter(validLine);
 
 /* ---------- Carta ---------- */
 
@@ -17,7 +20,7 @@ const priceText = tiers => tiers.slice().reverse()
   .map(([q, p]) => (q === 1 ? money(p) : `<small>${q} x ${money(p)}</small>`)).join(' ');
 
 const stepper = (key, name, extra = '') => `
-  <div class="stepper" data-key="${key}" data-qty="0">
+  <div class="stepper" data-key="${esc(key)}" data-qty="0">
     <button type="button" class="stepper__btn stepper__btn--minus" data-step="-1" aria-label="Quitar ${esc(name)}">−</button>
     <output class="stepper__qty">0</output>
     <button type="button" class="stepper__btn stepper__btn--plus" data-step="1" aria-label="Agregar ${esc(name)}">+</button>
@@ -193,6 +196,10 @@ document.addEventListener('click', e => {
   const desc = e.target.closest('.card__desc');
   if (desc) desc.classList.toggle('is-open');
 });
+
+// Disuade copiar: sin menú del botón derecho ni arrastrar fotos (los campos del pedido siguen normales).
+document.addEventListener('contextmenu', e => { if (!e.target.closest('input, textarea')) e.preventDefault(); });
+document.addEventListener('dragstart', e => e.preventDefault());
 
 /* ---------- Portada ---------- */
 

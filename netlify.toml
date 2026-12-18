@@ -1,4 +1,0 @@
-# Sitio estático: css/main.css ya va compilado en el repo, no hay build.
-[build]
-  publish = "."
-  command = ""
