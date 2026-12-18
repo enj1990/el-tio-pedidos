@@ -67,10 +67,10 @@ const MENU = [
   {
     id: 'papas', name: 'Papas', img: 'papas.jpg', note: '¿Todavía no las probaste?',
     items: [
-      { id: 'papas-chica', name: 'Papas fritas chicas', tiers: [[1, 5000]] },
-      { id: 'papas-grande', name: 'Papas fritas grandes', tiers: [[1, 10000]] },
-      { id: 'papas-cheddar', name: 'Bandeja de papas con cheddar', tiers: [[1, 13000]] },
-      { id: 'papas-huevo', name: 'Papas con huevo', tiers: [[1, 13000]] }
+      { id: 'papas-chica', name: 'Papas fritas chicas', tiers: [[1, 6000]] },
+      { id: 'papas-grande', name: 'Papas fritas grandes', tiers: [[1, 12000]] },
+      { id: 'papas-cheddar', name: 'Bandeja de papas con cheddar', tiers: [[1, 15000]] },
+      { id: 'papas-huevo', name: 'Papas con huevo', tiers: [[1, 15000]] }
     ]
   }
 ];
